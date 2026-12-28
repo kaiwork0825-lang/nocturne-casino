@@ -32,6 +32,13 @@ button svg{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.6
 #guide{position:absolute;left:30px;bottom:45px;margin:0;color:#f8f1e6d6;font-size:12px;font-weight:500;text-shadow:0 1px 5px #000,0 1px 2px #000;pointer-events:none;white-space:pre}
 #hover,#count{position:absolute;pointer-events:none;font-size:12px;white-space:nowrap;background:#140e11ed;padding:9px 15px;color:#ffe3b2}
 #count{left:31px;top:87px;transform:none;letter-spacing:.08em}
+#roundInfo:not(:empty){display:block;margin-top:6px;line-height:1.6;color:#afffe0;letter-spacing:0;max-width:min(228px,25vw);white-space:pre-line;font-variant-numeric:tabular-nums}
+#tools #paytable{width:auto;gap:5px;color:var(--gold);font-size:13px;padding:0 10px;border-radius:20px}
+@media(max-width:760px),(max-height:530px){
+ #paytable span{display:none}#tools #paytable{width:32px;padding:0}
+ #roundInfo:not(:empty){font-size:10px;max-width:36vw}
+}
+@media(max-width:365px){.identity small{display:none}.identity svg{display:none}}
 #leave,[data-pose="sit"] [data-view]{display:none}
 [data-pose="sit"] #leave{display:inline-flex;margin:0}
 dialog{width:min(386px,93vw);padding:28px;border-radius:21px;color:#faf1e5;background:#151014f7}
@@ -132,9 +139,183 @@ body[data-wide] #viewer{cursor:default}
  #demo{width:142px}#tiers{grid-template-columns:1fr}
 }
 
+
+#rulesPanel {
+  --brass: #f6d59b;
+  --rule: #edc77b36;
+  width: min(1010px, calc(100vw - 36px));
+  max-width: none;
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e8bd7194;
+  border-radius: 19px;
+  background: radial-gradient(ellipse at 6% 0%, #144c3c75, transparent 65%), #061612;
+  box-shadow: 0 18px 96px #000a, inset 0 0 0 4px #04100e, inset 0 0 0 5px #e5c68c2b;
+  color: #fbf3df;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+#rulesPanel[open] {display: flex; flex-direction: column}
+#rulesPanel::backdrop {background: #010907a8; backdrop-filter: blur(7px)}
+#rulesPanel .ruleMast {
+  display: flex;
+  align-items: center;
+  padding: 17px 24px 15px 28px;
+  gap: 14px;
+  color: var(--brass);
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(105deg, #c9f3ac08, transparent);
+}
+#rulesPanel .ruleMast > svg {width: 43px; flex: none}
+#rulesPanel .ruleMast small {display: block; font: 11px Georgia, serif; letter-spacing: .26em}
+#rulesPanel h2 {margin: 2px 0 0; color: #ffedcc; font-size: 19px; line-height: 1.3}
+#rulesPanel .ruleMast span {margin-left: auto; font-size: 12px; color: #c1d1c9}
+#rulesPanel button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  color: var(--brass);
+}
+#rulesPanel .ruleBody {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  gap: 23px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #b69760 transparent;
+  scrollbar-width: thin;
+  margin: 0 5px 5px;
+  padding: 21px 23px 23px;
+}
+#rulesPanel .ruleBody:focus-visible {outline: 1px solid var(--brass); outline-offset: -3px}
+#rulesPanel section {min-width: 0}
+#rulesPanel section + section {border-left: 1px solid var(--rule); padding-left: 23px}
+#rulesPanel h3 {display: flex; align-items: center; margin: 0; font-size: 16px; color: var(--brass)}
+#rulesPanel h3::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin: 0 11px 0 2px;
+  border: 1px solid #e7c080;
+  background: #e7c08047;
+  transform: rotate(45deg);
+}
+#rulesPanel h3 small {margin-left: auto; font-weight: 500; font-size: 12px; color: #d5dfda}
+#rulesPanel :is(p, dd) {font-size: inherit; color: #cfdfd6; line-height: 1.63; text-wrap: pretty}
+#rulesPanel p {margin: 8px 0 0}
+#rulesPanel ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0;
+  margin: 16px 0;
+}
+#rulesPanel li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 5px;
+  border: 1px solid #7dcea12e;
+  border-radius: 6px;
+  background: #03120ee6;
+  font: 600 11px Arial, sans-serif;
+  color: #e3cc9e;
+}
+#rulesPanel li svg {width: 100%; min-width: 0; max-width: 64px}
+#rulesPanel dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 11px 13px;
+  border-top: 1px solid var(--rule);
+  padding-top: 15px;
+}
+#rulesPanel dt {font: bold 13px/1.63 Georgia, serif; color: #61f3bf; letter-spacing: .04em}
+#rulesPanel dt:nth-of-type(2) {color: #c2acff}
+#rulesPanel strong {color: #f5edff}
+#rulesPanel table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 8px;
+  font: 14px/1.25 Arial, "Malgun Gothic", sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+#rulesPanel table + h3 {margin-top: 19px}
+#rulesPanel :is(th, td) {text-align: right; padding: 0 7px; height: 32px; border-bottom: 1px solid #d2ffe012}
+#rulesPanel th:first-child {text-align: left}
+#rulesPanel thead th {background: #a0dabc0d; color: #b9cbc0; font-size: 12px; font-weight: 500}
+#rulesPanel tbody th {font-size: 13px; font-weight: 500}
+#rulesPanel td:last-child {font-weight: 700; color: var(--brass)}
+#rulesPanel th svg {
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+  margin-right: 9px;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#rulesPanel [data-prize] th {font: 700 14px Georgia, serif; letter-spacing: .04em; color: #44f3a2}
+#rulesPanel [data-prize="MINOR"] th {color: #5adfff}
+#rulesPanel [data-prize="MAJOR"] th {color: #b6a0ff}
+#rulesPanel [data-prize="GRAND"] th {color: #ffca61}
+#rulesPanel [data-prize] th::before {
+  content: '';
+  display: inline-block;
+  transform: rotate(45deg);
+  margin: 0 12px 1px 4px;
+  width: 8px;
+  height: 8px;
+  background: conic-gradient(#fff, currentColor, #0004, currentColor, #fff);
+  box-shadow: 0 0 8px currentColor;
+}
+#rulesPanel [data-prize] td:nth-child(3) {font-size: 12px; color: #b9cbc0}
+@media (max-width: 880px) {
+  #rulesPanel {width: min(575px, calc(100vw - 24px))}
+  #rulesPanel .ruleBody {grid-template-columns: 1fr}
+  #rulesPanel section + section {border: 0; padding: 0}
+}
+@media (max-width: 490px) {
+  #rulesPanel {font-size: 12px}
+  #rulesPanel .ruleMast {gap: 9px; padding: 14px 15px}
+  #rulesPanel .ruleMast > svg {width: 32px}
+  #rulesPanel .ruleMast small {font-size: 9px}
+  #rulesPanel h2 {font-size: 16px}
+  #rulesPanel h3 {font-size: 14px}
+  #rulesPanel .ruleMast span, #rulesPanel h3 small {font-size: 11px}
+  #rulesPanel .ruleBody {padding: 15px 11px}
+  #rulesPanel ol {gap: 4px; margin: 12px 0}
+  #rulesPanel li {flex-direction: column; padding: 4px; gap: 2px}
+  #rulesPanel dl {gap: 8px}
+  #rulesPanel table, #rulesPanel tbody th, #rulesPanel dt {font-size: 12px}
+  #rulesPanel :is(th, td) {padding: 0 3px}
+  #rulesPanel [data-prize] th {font-size: 12px; letter-spacing: 0}
+  #rulesPanel [data-prize] td:nth-child(3) {font-size: 11px}
+  #rulesPanel [data-prize] th::before {width: 6px; height: 6px; margin: 0 7px 1px 1px}
+}
+@media (max-width: 365px) {
+  #rulesPanel .ruleMast > svg, #rulesPanel [data-prize] th::before {display: none}
+  #rulesPanel .ruleMast span {font-size: 10px}
+  #rulesPanel [data-prize] td {font-size: 11px}
+}
+@media (max-height: 500px) {
+  #rulesPanel {max-height: calc(100dvh - 16px)}
+  #rulesPanel .ruleMast {padding-block: 8px}
+  #rulesPanel .ruleMast small {display: none}
+}
 </style>
 <meta name="description" content="녹턴 3D 카지노 홀을 둘러보고 가상 크레딧으로 슬롯머신과 네 가지 잭팟 연출을 체험하세요.">
-<link rel="preload" as="script" href="./game.js?v=c6f4a14fb8ef">
+<link rel="preload" as="script" href="./game.js?v=ac23956e3806">
 <link rel="preload" as="image" href="./textures/symbols.webp?v=02f49d126023">
 <link rel="preload" as="image" href="./textures/reference.webp?v=612471d09a49">
 <link rel="preload" as="image" href="./textures/hall.webp?v=ae4fc17e40b8">
@@ -152,6 +333,7 @@ body[data-wide] #viewer{cursor:default}
  <header>
    <div class="identity"><svg fill="none" viewBox="0 0 54 44" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 19L4 2l15 6 8-2 8 2 15-6-5 17 1 4-9 8-4 9-6 2-6-2-4-9-9-8ZM9 19l10-11m16 0 10 11M19 11l5 12v7l3 3 3-3v-7l5-12M27 33v8"/><path fill="#45ffb1" d="M12 18q8 0 10 6-7 0-10-6m30 0q-8 0-10 6 7 0 10-6"/></svg><div><b>NOCTURNE</b><small>CASINO &nbsp; LOUNGE</small></div></div>
    <div id="tools">
+    <button id="paytable" aria-label="당첨선과 배당표" title="당첨선과 배당표 (P)" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 9 5 6 5-7 5 7 5-6"/><circle cx="12" cy="8" r="1.5" fill="currentColor"/></svg><span>배당표</span></button>
     <button id="jackpot" aria-expanded="false" aria-controls="demo" aria-label="잭팟 미리보기" title="잭팟 미리보기"><svg viewBox="0 0 24 24"><path d="M6.5 4h11v3.5c0 5-2.6 7.5-5.5 7.5s-5.5-2.5-5.5-7.5ZM6 6H2.5c0 4.5 1.8 6.5 5.5 6.5M18 6h3.5c0 4.5-1.8 6.5-5.5 6.5M12 15v3m-4 2h8m-6-2h4"/></svg><span>잭팟</span></button>
     <button id="sound" aria-label="음소거" aria-pressed="true" title="음소거 (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15.7 8.5a5.1 5.1 0 0 1 0 7m2.8-10a9 9 0 0 1 0 13"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
     <button id="help" aria-label="조작법" title="조작법"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.8 2.8 0 1 1 4.3 2.4c-1.4.9-1.5 1.5-1.5 2.2M12 17v-.3"/></svg></button>
@@ -180,7 +362,7 @@ body[data-wide] #viewer{cursor:default}
    <button id="leave"><svg viewBox="0 0 24 24"><path d="M10 6 4 12l6 6M4 12h16"/></svg>일어나기</button>
  </nav>
  <div id="hover" hidden></div>
- <div id="count" hidden></div>
+ <div id="count" hidden><span id="seatName"></span><output id="roundInfo" aria-live="polite"></output></div>
  <div id="loader"><div>NOCTURNE</div><p>홀을 준비하고 있습니다</p></div>
  <dialog id="tips">
   <h2>조작법</h2><button id="close" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -191,6 +373,8 @@ body[data-wide] #viewer{cursor:default}
    <dt>확대와 축소</dt><dd>마우스 휠</dd>
    <dt>착석</dt><dd>중앙 점을 기기나 의자에 맞추고 E 또는 클릭</dd>
    <dt>기기 조작</dt><dd>버튼을 겨냥해 클릭 · 스페이스로 스핀</dd>
+   <dt>배당표</dt><dd>P 또는 INFO로 25개 당첨선과 확률 확인</dd>
+   <dt>무료 스핀</dt><dd>SCATTER 3개 이상이면 8회 추가 · SPIN으로 사용</dd>
    <dt>잭팟 시연</dt><dd>트로피 버튼 · 착석 후 숫자 1~4</dd>
    <dt>그랜드</dt><dd>미리보기에서 홀 연출 보기 선택</dd>
    <dt>소리</dt><dd>스피커 버튼 · M으로 음소거 전환</dd>
@@ -201,7 +385,7 @@ body[data-wide] #viewer{cursor:default}
   <p>가상 크레딧으로 작동하는 3D 시뮬레이터입니다.</p>
  </dialog>
 </main>
-<script defer src="./game.js?v=c6f4a14fb8ef"></script>
+<script defer src="./game.js?v=ac23956e3806"></script>
 <!-- The MIT License
 
 Copyright © 2010-2026 three.js authors
