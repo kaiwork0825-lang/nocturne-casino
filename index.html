@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NOCTURNE · 카지노 홀</title>
+<link rel="icon" href="data:,">
+<style>:root{color-scheme:dark;font:14px "Pretendard","Malgun Gothic",sans-serif;color:#f8efe2;--gold:#f6d39d;--line:#ffdcb33b}
+*{box-sizing:border-box}body,html,main,#viewer,#shade,#loader{margin:0;position:absolute;inset:0;height:100%;width:100%;overflow:hidden}
+body{background:#0c090b;user-select:none;-webkit-user-select:none}
+#viewer{touch-action:none;outline:none;cursor:default}[data-pose="plan"] #viewer:active{cursor:grabbing}
+#reticle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:6px;width:6px;border-radius:50%;background:#fff9e6de;box-shadow:0 0 0 1px #23181499,0 1px 5px #000b;pointer-events:none}
+#reticle.ready{background:#ffe1a1}
+#reticle.ready:after{content:"";position:absolute;inset:-5px;border:1px solid #ffe1a1dd;box-shadow:0 0 3px #291509aa;border-radius:50%}
+#stage:has(dialog[open]) #reticle{display:none}
+#shade{pointer-events:none;background:linear-gradient(#06030652 0,transparent 15%,transparent 81%,#070409a6),radial-gradient(ellipse 73% 74% at center,transparent 53%,#04000558)}
+header{position:absolute;top:max(26px,env(safe-area-inset-top));left:30px;right:30px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.identity{display:flex;gap:11px;align-items:center;color:var(--gold);text-shadow:1px 2px 12px #000}
+.identity svg{width:44px;height:38px;filter:drop-shadow(0 2px 7px black)}
+.identity b,#loader div{display:block;font:normal 22px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.137em}
+.identity small{display:block;font:600 9px/1.4 Arial;letter-spacing:.36em;color:#e5d5b9;margin-top:3px}
+nav,#tools,dialog,#count,#hover{border:1px solid var(--line);background:#171115df;box-shadow:0 6px 26px #0006,inset 0 0 0 1px #fff1;backdrop-filter:blur(22px);border-radius:30px}
+nav,#tools{display:flex;align-items:center;gap:2px;padding:6px;pointer-events:auto}
+nav{position:absolute;bottom:max(27px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+button{font:inherit;font-weight:600;border:0;border-radius:24px;background:none;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap;padding:0 18px;height:42px;color:#e3dbd5;transition:background .18s}
+button:hover{background:#fff2;color:white}button[aria-pressed=true]{background:#ffffff24;color:#fff}
+button:focus-visible{outline:2px solid var(--gold)}
+button svg{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+[data-view="sit"],#leave{background:linear-gradient(117deg,#ffe4b7,#ecb468);color:#2a1609;margin-left:5px;min-width:96px}
+[data-view="sit"]:hover,#leave:hover{background:#ffe4b3}
+#tools{padding:4px}#tools button,#close{padding:0;width:37px;height:37px}#tools svg{width:20px;height:20px}
+#guide{position:absolute;left:30px;bottom:45px;margin:0;color:#f8f1e6d6;font-size:12px;font-weight:500;text-shadow:0 1px 5px #000,0 1px 2px #000;pointer-events:none;white-space:pre}
+#hover,#count{position:absolute;pointer-events:none;font-size:12px;white-space:nowrap;background:#140e11ed;padding:9px 15px;color:#ffe3b2}
+#count{left:31px;top:87px;transform:none;letter-spacing:.08em}
+#leave,[data-pose="sit"] [data-view]{display:none}
+[data-pose="sit"] #leave{display:inline-flex;margin:0}
+dialog{width:min(386px,93vw);padding:28px;border-radius:21px;color:#faf1e5;background:#151014f7}
+dialog::backdrop{background:#05000873;backdrop-filter:blur(6px)}
+#close{position:absolute;right:18px;top:17px}
+h2{font-size:18px;color:var(--gold);margin:0 0 24px}
+dl{display:grid;grid-template-columns:86px auto;gap:15px 7px;font-size:13px}dt{color:#d5ba94}dd{margin:0}dialog p{margin:23px 0 0;font-size:12px;color:#beafa5}
+#loader{display:grid;place-content:center;text-align:center;background:#110d0e;color:var(--gold);transition:opacity .37s;pointer-events:none}
+#loader p{font-size:12px;color:#dfd0c6}
+#pad{display:none;position:absolute;left:20px;bottom:98px;border:1px solid #ffebbf77;border-radius:50%;width:92px;height:92px;background:#140d105e;touch-action:none}
+#pad div{width:36px;height:36px;border-radius:50%;background:#ffebbfab;pointer-events:none;margin:27px}
+@media(max-width:1330px){#guide{left:50%;transform:translateX(-50%);bottom:94px;font-size:11px}}
+@media(pointer:coarse){body:not([data-pose="sit"]):not([data-pose="plan"]) #pad{display:block}#guide{display:none}}
+@media(max-width:660px),(max-height:530px){
+ header{top:max(env(safe-area-inset-top),15px);left:15px;right:15px}.identity{gap:6px}.identity b{font-size:15px}.identity small{font-size:7px;margin-top:1px}.identity svg{width:32px;height:30px}#tools{padding:2px}#tools button{width:32px;height:32px}
+ nav{bottom:max(13px,env(safe-area-inset-bottom));padding:4px}
+ nav button{font-size:12px;gap:4px;height:36px;padding:0 11px}nav button svg{width:15px;height:15px}
+ [data-view="sit"]{min-width:63px;margin:0}#guide{display:none}
+ #count{left:15px;top:60px;font-size:10px;padding:5px 10px}#pad{bottom:72px}
+}
+@media(max-width:510px){nav [data-view]:not([data-view="sit"]) svg{display:none}nav button{padding:0 9px}}
+@media(max-width:357px){nav button{padding:0 6px;font-size:11px}nav [data-view="sit"]{min-width:50px}}
+#viewer[data-look="cursor"]:not([data-pose="sit"])~#guide{
+ display:flex;align-items:center;gap:9px;bottom:max(96px,calc(env(safe-area-inset-bottom) + 70px));left:50%;transform:translateX(-50%);
+ font-size:13px;font-weight:600;color:#fff1ce;background:#130f11de;border:1px solid var(--line);border-radius:24px;
+ padding:10px 17px;box-shadow:0 3px 16px #0006
+}
+#viewer[data-look="cursor"]:not([data-pose="sit"])~#guide:before{
+ content:"";width:10px;height:16px;border-radius:7px;border:1.5px solid var(--gold);
+ background:linear-gradient(var(--gold),var(--gold)) center 3px/2px 5px no-repeat
+}
+#viewer:is([data-look="locked"],[data-look="relative"])~:is(header,nav,#count,#pad){display:none}
+#viewer:is([data-look="locked"],[data-look="relative"])~#guide{display:block;bottom:max(22px,env(safe-area-inset-bottom));font-size:12px}
+@media(max-width:660px),(max-height:530px){
+ #viewer[data-look="cursor"]:not([data-pose="sit"])~#guide{bottom:76px;font-size:11px;padding:7px 12px}
+ #viewer:is([data-look="locked"],[data-look="relative"])~#guide{font-size:10px;bottom:12px}
+}
+#viewer[data-look="relative"]~#guide{text-align:center;left:50%;transform:translateX(-50%);line-height:1.75;width:min(94vw,490px);white-space:pre-line}
+#tools #jackpot{width:auto;padding:0 13px 0 10px;gap:5px;font-size:13px;color:var(--gold)}
+#tools #jackpot[aria-expanded=true]{background:#ffca7826}
+#tools #sound[aria-pressed=true]{background:none}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
+#sound[aria-pressed=false]{color:#ccaf99}
+#demo{position:absolute;top:50%;transform:translateY(-50%);right:30px;width:194px;padding:15px;background:linear-gradient(145deg,#251d1af5,#130e16f2);border:1px solid #ffd89345;border-radius:21px;box-shadow:0 16px 50px #0006;backdrop-filter:blur(18px)}
+#demo>div:first-child{display:flex;align-items:center;justify-content:space-between;padding-left:3px;margin-bottom:10px;font-size:13px;color:var(--gold)}
+#dismiss{height:25px;width:25px;padding:0}
+#tiers{display:grid;gap:7px}
+#tiers button{font:600 15px Georgia,serif;letter-spacing:.045em;padding:0 13px;gap:11px;border:1px solid #ffffff13;border-radius:11px;background:#ffffff07;color:var(--gem)}
+#tiers i{width:10px;height:10px;transform:rotate(45deg);background:conic-gradient(from 45deg,#fff9,var(--gem) 24%,#1118 25%,var(--gem) 52%,#fff,var(--gem));box-shadow:0 0 10px currentColor}
+#tiers kbd{margin-left:auto;letter-spacing:0;font:11px Arial,sans-serif;color:#e9dcc5aa;border:1px solid #ffffff27;padding:2px 5px;border-radius:5px}
+#tiers button:disabled{opacity:.45;cursor:wait}
+#tiers button:hover,#tiers button[aria-pressed=true]{background:color-mix(in srgb,var(--gem) 16%,transparent);border-color:var(--gem)}
+#demo small{display:block;margin:13px 0 1px;text-align:center;color:#d2beac;font-size:11px}
+#viewer:is([data-look="locked"],[data-look="relative"])~#demo{display:none}
+@media(max-width:1030px),(max-height:548px){
+ #demo{top:max(79px,env(safe-area-inset-top));right:20px;transform:none;width:min(446px,calc(100% - 40px));border-radius:15px;padding:10px 12px}
+ #demo>div:first-child{margin-bottom:5px;font-size:12px}
+ #demo small{position:absolute;top:4px;right:48px;font-size:10px}
+ #tiers{grid-template-columns:repeat(4,1fr);gap:5px}
+ #tiers button{gap:7px;font-size:12px;padding:0 5px;height:33px;border-radius:7px}
+ #tiers kbd{display:none}#tiers i{height:7px;width:7px}
+}
+@media(max-width:660px),(max-height:530px){
+ #demo{top:60px}#tools #jackpot{width:32px;padding:0}#jackpot span{display:none}
+ body:has(#demo:not([hidden])) #count{display:none}
+}
+@media(max-width:395px){.identity svg{display:none}#tiers button{font-size:11px;gap:4px}#tiers i{display:none}}
+@media(max-height:625px){#tips{max-height:90vh;overflow-y:auto}#tips dl{gap:8px}}
+@media(max-width:1330px){[data-pose="sit"]:has(#demo:not([hidden])) #guide{display:none}}
+@media(min-width:661px) and (max-width:1030px){
+ #demo{top:80px;padding:7px 10px}
+ #demo>div:first-child{display:none}
+ #demo small{display:none}
+}
+@media(max-height:590px) and (min-width:660px){
+ #demo{top:50%;transform:translateY(-50%);width:142px;right:14px}
+ #tiers{grid-template-columns:1fr}
+ #demo>div:first-child,#demo small{display:none}
+}
+#tiers #grandView{margin-top:3px;font-family:inherit;font-size:12px;letter-spacing:0;gap:7px}
+#grandView svg{width:16px;height:16px}
+body[data-wide] #guide{display:none}
+body[data-wide] #grandView svg{transform:rotate(45deg)}
+body[data-wide] #viewer{cursor:default}
+@media(max-width:1030px),(max-height:548px){
+ #demo{width:min(518px,calc(100% - 30px));right:15px}
+ #tiers{grid-template-columns:repeat(4,1fr) 1.22fr}
+ #tiers #grandView{margin:0;font-size:11px;gap:4px}
+ #grandView svg{display:none}
+}
+@media(max-width:470px){
+ #demo{padding-inline:8px;width:calc(100% - 20px);right:10px}
+ #tiers{grid-template-columns:.85fr 1fr 1fr 1fr 1.18fr;gap:3px}
+ #tiers i{display:none}
+ #tiers button,#tiers #grandView{padding:0;font-size:10px}
+}
+@media(max-height:590px) and (min-width:660px){
+ #demo{width:142px}#tiers{grid-template-columns:1fr}
+}
+
+</style>
+<meta name="description" content="녹턴 3D 카지노 홀을 둘러보고 가상 크레딧으로 슬롯머신과 네 가지 잭팟 연출을 체험하세요.">
+<link rel="preload" as="script" href="./game.js?v=c6f4a14fb8ef">
+<link rel="preload" as="image" href="./textures/symbols.webp?v=02f49d126023">
+<link rel="preload" as="image" href="./textures/reference.webp?v=612471d09a49">
+<link rel="preload" as="image" href="./textures/hall.webp?v=ae4fc17e40b8">
+<link rel="preload" as="image" href="./textures/leather.webp?v=ad344dadb8c9">
+<link rel="preload" as="image" href="./textures/alloy.webp?v=5c275ea2ce0a">
+<link rel="preload" as="image" href="./textures/walnut.webp?v=8837423079fa">
+<link rel="preload" as="image" href="./textures/city.webp?v=953a8b78e81d">
+<link rel="preload" as="image" href="./textures/floor.webp?v=35611a647764">
+</head>
+<body>
+<main id="stage">
+ <canvas id="viewer" aria-label="녹턴 카지노 홀. 화면을 클릭해 FPS 시점을 시작하세요. 마우스로 둘러보고 WASD로 걷습니다. Esc로 커서를 표시합니다." tabindex="0"></canvas>
+ <div id="shade"></div>
+ <div id="reticle" aria-hidden="true" hidden></div>
+ <header>
+   <div class="identity"><svg fill="none" viewBox="0 0 54 44" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 19L4 2l15 6 8-2 8 2 15-6-5 17 1 4-9 8-4 9-6 2-6-2-4-9-9-8ZM9 19l10-11m16 0 10 11M19 11l5 12v7l3 3 3-3v-7l5-12M27 33v8"/><path fill="#45ffb1" d="M12 18q8 0 10 6-7 0-10-6m30 0q-8 0-10 6 7 0 10-6"/></svg><div><b>NOCTURNE</b><small>CASINO &nbsp; LOUNGE</small></div></div>
+   <div id="tools">
+    <button id="jackpot" aria-expanded="false" aria-controls="demo" aria-label="잭팟 미리보기" title="잭팟 미리보기"><svg viewBox="0 0 24 24"><path d="M6.5 4h11v3.5c0 5-2.6 7.5-5.5 7.5s-5.5-2.5-5.5-7.5ZM6 6H2.5c0 4.5 1.8 6.5 5.5 6.5M18 6h3.5c0 4.5-1.8 6.5-5.5 6.5M12 15v3m-4 2h8m-6-2h4"/></svg><span>잭팟</span></button>
+    <button id="sound" aria-label="음소거" aria-pressed="true" title="음소거 (M)"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15.7 8.5a5.1 5.1 0 0 1 0 7m2.8-10a9 9 0 0 1 0 13"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button id="help" aria-label="조작법" title="조작법"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2a2.8 2.8 0 1 1 4.3 2.4c-1.4.9-1.5 1.5-1.5 2.2M12 17v-.3"/></svg></button>
+    <button id="fullscreen" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+   </div>
+ </header>
+ <aside id="demo" aria-label="잭팟 미리보기" hidden>
+   <div><strong>잭팟 미리보기</strong><button id="dismiss" aria-label="미리보기 닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+   <div id="tiers">
+    <button data-tier="MINI" style="--gem:#44f3a2"><i></i>MINI<kbd>1</kbd></button>
+    <button data-tier="MINOR" style="--gem:#5adfff"><i></i>MINOR<kbd>2</kbd></button>
+    <button data-tier="MAJOR" style="--gem:#b6a0ff"><i></i>MAJOR<kbd>3</kbd></button>
+    <button data-tier="GRAND" style="--gem:#ffca61"><i></i>GRAND<kbd>4</kbd></button>
+    <button id="grandView" style="--gem:#ffe3ad" title="GRAND 홀 연출 보기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M12 7v10m-5-5h10"/></svg><span>홀 연출 보기</span></button>
+   </div>
+   <small>가상 크레딧 변동 없음</small>
+ </aside>
+ <div id="pad"><div></div></div>
+ <p id="guide"></p>
+ <nav aria-label="시점 선택">
+   <button data-view="hall"><svg viewBox="0 0 24 24"><path d="M3 19V9a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v10M2 19h20M7 19V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v10"/></svg>홀 전경</button>
+   <button data-view="desk"><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0M2 15h20M2 19h20M12 7V4m-2 0h4"/></svg>안내 데스크</button>
+   <button data-view="window"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3Zm0 7h18m-9-7v18M7 21v-5h5m4 5v-8h5"/></svg>창가</button>
+   <button data-view="plan"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg>배치도</button>
+   <button data-view="sit"><svg viewBox="0 0 24 24"><path d="M6 13 5 6c0-1.6 1-2.5 2.6-2.5h8.8C18 3.5 19 4.5 19 6l-1 7M4 16h16v-3H4Zm2 0-1 5m13-5 1 5"/></svg>착석</button>
+   <button id="leave"><svg viewBox="0 0 24 24"><path d="M10 6 4 12l6 6M4 12h16"/></svg>일어나기</button>
+ </nav>
+ <div id="hover" hidden></div>
+ <div id="count" hidden></div>
+ <div id="loader"><div>NOCTURNE</div><p>홀을 준비하고 있습니다</p></div>
+ <dialog id="tips">
+  <h2>조작법</h2><button id="close" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  <dl>
+   <dt>FPS 시점</dt><dd>화면 클릭 후 마우스로 둘러보기</dd>
+   <dt>커서 표시</dt><dd>Esc로 해제 · 빈 곳 클릭으로 복귀</dd>
+   <dt>걸어가기</dt><dd>W A S D · 방향키</dd>
+   <dt>확대와 축소</dt><dd>마우스 휠</dd>
+   <dt>착석</dt><dd>중앙 점을 기기나 의자에 맞추고 E 또는 클릭</dd>
+   <dt>기기 조작</dt><dd>버튼을 겨냥해 클릭 · 스페이스로 스핀</dd>
+   <dt>잭팟 시연</dt><dd>트로피 버튼 · 착석 후 숫자 1~4</dd>
+   <dt>그랜드</dt><dd>미리보기에서 홀 연출 보기 선택</dd>
+   <dt>소리</dt><dd>스피커 버튼 · M으로 음소거 전환</dd>
+   <dt>일어나기</dt><dd>E · 일어나기 버튼</dd>
+   <dt>터치 화면</dt><dd>쓸어서 둘러보기 · 조이스틱으로 걷기</dd>
+   <dt>배치도</dt><dd>드래그로 회전</dd>
+  </dl>
+  <p>가상 크레딧으로 작동하는 3D 시뮬레이터입니다.</p>
+ </dialog>
+</main>
+<script defer src="./game.js?v=c6f4a14fb8ef"></script>
+<!-- The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+</body></html>
