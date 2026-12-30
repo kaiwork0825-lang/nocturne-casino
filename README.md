@@ -1,8 +1,10 @@
 # NOCTURNE · 카지노 홀
 
-**[브라우저에서 플레이](https://kaiwork0825-lang.github.io/nocturne-casino/)**　·　[그랜드 잭팟 연출](https://kaiwork0825-lang.github.io/nocturne-casino/#grand)
+**[브라우저에서 플레이](https://kaiwork0825-lang.github.io/nocturne-casino/)**　·　[창가 야경](https://kaiwork0825-lang.github.io/nocturne-casino/#window)　·　[그랜드 잭팟 연출](https://kaiwork0825-lang.github.io/nocturne-casino/#grand)
 
 녹턴 슬롯머신 16대가 있는 3D 카지노 홀입니다. 스핀마다 5개 릴의 정지 위치를 독립적으로 무작위 추첨합니다. 가상 크레딧 전용이며 실제 결제나 환전 기능은 없습니다.
+
+창가에서 화면을 클릭하고 A와 D로 좌우로 걸으면 강변 건물과 다리, 먼 도시가 거리별로 다르게 움직입니다. [홀에서 보는 야경](https://kaiwork0825-lang.github.io/nocturne-casino/#gallery)과 [기존 조명](https://kaiwork0825-lang.github.io/nocturne-casino/?look=classic)도 볼 수 있습니다. C++은 건물과 기기 형상, 릴과 버튼 동작을 만들고 Rust는 가상 크레딧과 당첨을 계산합니다. 두 모듈은 브라우저에서 WebAssembly로 실행됩니다.
 
 ## [25개 당첨선과 배당표](https://kaiwork0825-lang.github.io/nocturne-casino/#rules)
 
