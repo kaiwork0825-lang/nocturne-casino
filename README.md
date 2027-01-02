@@ -10,6 +10,8 @@
 
 - [입구 로프](https://kaiwork0825-lang.github.io/nocturne-casino/#rope)에서 화면을 클릭하고 아래를 보며 W로 걸어 보세요. 부딪힌 위치와 속도에 따라 로프가 다르게 흔들립니다.
 - [사이드 테이블](https://kaiwork0825-lang.github.io/nocturne-casino/#table) 가장자리에 닿으면 잔의 수면과 꽃대가 흔들립니다. 카펫 위에서는 발에 눌린 섬유가 서서히 돌아옵니다.
+- [안내 데스크](https://kaiwork0825-lang.github.io/nocturne-casino/#desk)에서는 벽등 아래 나뭇결과 금속 장식, 카운터 위 서비스 벨을 가까이 볼 수 있습니다.
+- [슬롯머신에 앉아](https://kaiwork0825-lang.github.io/nocturne-casino/#sit) 스페이스를 누르면 C++이 계산한 릴 움직임과 조작판의 반사를 GPU에서 함께 그립니다.
 - 착석한 기기의 릴 색이 주변 재질에 반사됩니다. 광원 주변의 빛 산란과 대리석 반사 등 일부 효과는 브라우저와 그래픽 장치의 지원 범위에 따라 달라집니다.
 
 ## [25개 당첨선과 배당표](https://kaiwork0825-lang.github.io/nocturne-casino/#rules)
