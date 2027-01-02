@@ -6,6 +6,12 @@
 
 창가에서 화면을 클릭하고 A와 D로 좌우로 걸으면 강변 건물과 다리, 먼 도시가 거리별로 다르게 움직입니다. [홀에서 보는 야경](https://kaiwork0825-lang.github.io/nocturne-casino/#gallery)과 [기존 조명](https://kaiwork0825-lang.github.io/nocturne-casino/?look=classic)도 볼 수 있습니다. C++은 건물과 기기 형상, 릴과 버튼 동작을 만들고 Rust는 가상 크레딧과 당첨을 계산합니다. 두 모듈은 브라우저에서 WebAssembly로 실행됩니다.
 
+## 홀에서 체험하기
+
+- [입구 로프](https://kaiwork0825-lang.github.io/nocturne-casino/#rope)에서 화면을 클릭하고 아래를 보며 W로 걸어 보세요. 부딪힌 위치와 속도에 따라 로프가 다르게 흔들립니다.
+- [사이드 테이블](https://kaiwork0825-lang.github.io/nocturne-casino/#table) 가장자리에 닿으면 잔의 수면과 꽃대가 흔들립니다. 카펫 위에서는 발에 눌린 섬유가 서서히 돌아옵니다.
+- 착석한 기기의 릴 색이 주변 재질에 반사됩니다. 광원 주변의 빛 산란과 대리석 반사 등 일부 효과는 브라우저와 그래픽 장치의 지원 범위에 따라 달라집니다.
+
 ## [25개 당첨선과 배당표](https://kaiwork0825-lang.github.io/nocturne-casino/#rules)
 
 모든 스핀에 25개 당첨선을 적용합니다. 첫 릴부터 오른쪽으로 일반 심볼이 3~5개 이어지면 각 선에서 가장 긴 조합 하나를 지급합니다. 여러 선이 맞으면 각 선을 순서대로 강조하고 지급액을 합산해 WIN에 표시합니다.
