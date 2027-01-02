@@ -8,11 +8,13 @@
 
 ## 홀에서 체험하기
 
+- [강변의 야경](https://kaiwork0825-lang.github.io/nocturne-casino/#window)에서 나선형 고층 타워와 강물에 비친 푸른 조명을 찾아보세요. 겹유리에 비친 실내 조명은 보는 방향에 따라 다르게 겹칩니다. 도시의 원경까지 3D로 구성했습니다.
+
 - [입구 로프](https://kaiwork0825-lang.github.io/nocturne-casino/#rope)에서 화면을 클릭하고 아래를 보며 W로 걸어 보세요. 부딪힌 위치와 속도에 따라 로프가 다르게 흔들립니다.
-- [사이드 테이블](https://kaiwork0825-lang.github.io/nocturne-casino/#table) 가장자리에 닿으면 잔의 수면과 꽃대가 흔들립니다. 카펫 위에서는 발에 눌린 섬유가 서서히 돌아옵니다.
+- [사이드 테이블](https://kaiwork0825-lang.github.io/nocturne-casino/#table)에서 화면을 클릭하고 W로 다가가 보세요. 부딪힌 방향에 따라 잔과 병에 서로 다른 파동이 생깁니다. 가까이서 보면 병마개에 비친 LED가 유리 면마다 다르게 꺾입니다. 카펫 위에서는 발에 눌린 섬유가 서서히 돌아옵니다.
 - [안내 데스크](https://kaiwork0825-lang.github.io/nocturne-casino/#desk)에서는 벽등 아래 나뭇결과 금속 장식, 카운터 위 서비스 벨을 가까이 볼 수 있습니다.
 - [슬롯머신에 앉아](https://kaiwork0825-lang.github.io/nocturne-casino/#sit) 스페이스를 누르면 C++이 계산한 릴 움직임과 조작판의 반사를 GPU에서 함께 그립니다.
-- 착석한 기기의 릴 색이 주변 재질에 반사됩니다. 광원 주변의 빛 산란과 대리석 반사 등 일부 효과는 브라우저와 그래픽 장치의 지원 범위에 따라 달라집니다.
+- 릴이 돌거나 그랜드 잭팟이 이어질 때 기기와 실내 조명에서 나온 빛이 주변 표면에 퍼집니다. 광원 주변의 빛 산란과 대리석 반사 등 일부 효과는 브라우저와 그래픽 장치의 지원 범위에 따라 달라집니다.
 
 ## [25개 당첨선과 배당표](https://kaiwork0825-lang.github.io/nocturne-casino/#rules)
 
